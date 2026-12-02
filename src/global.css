@@ -30,6 +30,20 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-subtle: var(--subtle);
+  --color-success-soft: var(--success-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-info-soft: var(--info-soft);
+  --color-primary-soft: var(--primary-soft);
+  --color-accent-2: var(--accent-2);
+  --color-neutral-1: var(--neutral-1);
+  --color-neutral-2: var(--neutral-2);
+  --color-neutral-3: var(--neutral-3);
+  --color-neutral-4: var(--neutral-4);
+  --color-neutral-5: var(--neutral-5);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -46,17 +60,18 @@
   --radius-2xl: 28px;
 }
 
-/* FitPilot — near-black base with a vivid green/lime brand and colourful accents.
+/* Light tokens apply only under `.light` on <html> (the app ships dark-only,
+   see Appearance in app/_layout.tsx). FitPilot — near-black base with a vivid green/lime brand and colourful accents.
    The app runs dark by default (see Appearance in app/_layout.tsx); the light
    block keeps the same hues for web/system-light. */
-:root {
+:root.light {
   --background: hsl(150 25% 97%);
   --foreground: hsl(222 40% 8%);
   --card: hsl(0 0% 100%);
   --card-foreground: hsl(222 40% 8%);
   --popover: hsl(0 0% 100%);
   --popover-foreground: hsl(222 40% 8%);
-  --primary: hsl(142 71% 36%);
+  --primary: hsl(142 72% 28%);
   --primary-foreground: hsl(0 0% 100%);
   --secondary: hsl(140 35% 92%);
   --secondary-foreground: hsl(142 60% 20%);
@@ -64,25 +79,40 @@
   --muted-foreground: hsl(215 14% 40%);
   --accent: hsl(84 70% 42%);
   --accent-foreground: hsl(0 0% 100%);
-  --destructive: hsl(350 78% 50%);
+  --destructive: hsl(350 72% 44%);
   --destructive-foreground: hsl(0 0% 100%);
-  --success: hsl(152 70% 34%);
+  --success: hsl(152 70% 27%);
   --success-foreground: hsl(0 0% 100%);
-  --warning: hsl(38 95% 46%);
-  --warning-foreground: hsl(26 83% 12%);
-  --info: hsl(199 90% 44%);
+  --warning: hsl(32 92% 34%);
+  --warning-foreground: hsl(0 0% 100%);
+  --info: hsl(201 90% 34%);
   --info-foreground: hsl(0 0% 100%);
   --border: hsl(150 14% 86%);
   --input: hsl(150 14% 88%);
-  --ring: hsl(142 71% 36%);
+  --ring: hsl(142 72% 28%);
   --chart-1: hsl(142 71% 40%);
   --chart-2: hsl(84 70% 45%);
   --chart-3: hsl(38 95% 52%);
   --chart-4: hsl(199 90% 48%);
   --chart-5: hsl(262 75% 62%);
+  /* Extended tokens: surfaces, supporting accent, soft status tints, neutral ramp */
+  --surface: hsl(0 0% 100%);
+  --elevated: hsl(0 0% 100%);
+  --subtle: hsl(150 18% 95%);
+  --accent-2: hsl(262 70% 52%);
+  --primary-soft: hsl(142 60% 90%);
+  --success-soft: hsl(152 55% 90%);
+  --warning-soft: hsl(40 95% 88%);
+  --danger-soft: hsl(350 90% 94%);
+  --info-soft: hsl(199 90% 90%);
+  --neutral-1: hsl(210 20% 96%);
+  --neutral-2: hsl(214 18% 88%);
+  --neutral-3: hsl(215 13% 62%);
+  --neutral-4: hsl(215 16% 36%);
+  --neutral-5: hsl(222 40% 10%);
 }
 
-@media (prefers-color-scheme: dark) {
+@media all {
   :root {
     --background: hsl(222 45% 5%);
     --foreground: hsl(150 30% 96%);
@@ -114,6 +144,20 @@
     --chart-3: hsl(42 96% 60%);
     --chart-4: hsl(199 92% 60%);
     --chart-5: hsl(262 85% 72%);
+    --surface: hsl(222 32% 9%);
+    --elevated: hsl(222 28% 12%);
+    --subtle: hsl(222 26% 11%);
+    --accent-2: hsl(262 85% 74%);
+    --primary-soft: hsl(142 60% 14%);
+    --success-soft: hsl(152 50% 13%);
+    --warning-soft: hsl(40 70% 14%);
+    --danger-soft: hsl(350 55% 16%);
+    --info-soft: hsl(199 60% 14%);
+    --neutral-1: hsl(222 40% 7%);
+    --neutral-2: hsl(222 24% 17%);
+    --neutral-3: hsl(215 14% 48%);
+    --neutral-4: hsl(215 16% 66%);
+    --neutral-5: hsl(150 30% 96%);
   }
 }
 

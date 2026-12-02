@@ -193,7 +193,7 @@ export function DietPanel({ refreshKey, onDone }: { refreshKey: number; onDone: 
           <Pressable
             onPress={() => router.push('/more/diary')}
             accessibilityRole="button"
-            className="mt-1 h-11 flex-row items-center justify-center gap-2 rounded-2xl active:opacity-80"
+            className="mt-1 h-11 flex-row items-center justify-center gap-2 rounded-2xl active:scale-[0.98] active:opacity-80"
             style={{ backgroundColor: COLORS.orange }}>
             <Icon as={PencilLineIcon} size={16} color="#1A0A02" />
             <Text className="text-sm font-black" style={{ color: '#1A0A02' }}>
@@ -276,7 +276,7 @@ export function DietPanel({ refreshKey, onDone }: { refreshKey: number; onDone: 
             disabled={busy}
             onPress={() => void submitAdherence('approved')}
             accessibilityRole="button"
-            className="h-12 flex-1 flex-row items-center justify-center gap-2 rounded-2xl active:opacity-80"
+            className="h-12 flex-1 flex-row items-center justify-center gap-2 rounded-2xl active:scale-[0.98] active:opacity-80"
             style={{ backgroundColor: COLORS.green, opacity: busy ? 0.6 : 1 }}>
             <Icon as={CircleCheckIcon} size={17} color="#04110A" />
             <Text className="text-sm font-black" style={{ color: '#04110A' }}>
@@ -287,7 +287,7 @@ export function DietPanel({ refreshKey, onDone }: { refreshKey: number; onDone: 
             disabled={busy}
             onPress={() => void submitAdherence('declined')}
             accessibilityRole="button"
-            className="h-12 flex-1 flex-row items-center justify-center gap-2 rounded-2xl active:opacity-80"
+            className="h-12 flex-1 flex-row items-center justify-center gap-2 rounded-2xl active:scale-[0.98] active:opacity-80"
             style={{
               backgroundColor: alpha(COLORS.rose, 0.14),
               borderWidth: 1,

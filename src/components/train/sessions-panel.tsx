@@ -88,7 +88,7 @@ function PillAction({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      className="h-9 flex-row items-center gap-1.5 rounded-full px-3.5 active:opacity-70"
+      className="h-9 flex-row items-center gap-1.5 rounded-full px-3.5 active:scale-[0.98] active:opacity-70"
       style={{
         backgroundColor: filled ? color : alpha(color, 0.12),
         borderWidth: 1,
@@ -186,7 +186,7 @@ function SessionCard({
               <Pressable
                 key={`w-${plan.id}`}
                 onPress={() => onOpenPlan('workout')}
-                className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5 active:opacity-70"
+                className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5 active:scale-[0.98] active:opacity-70"
                 style={{ backgroundColor: alpha(COLORS.green, 0.14), borderWidth: 1, borderColor: alpha(COLORS.green, 0.32) }}>
                 <Icon as={DumbbellIcon} size={13} color={COLORS.green} />
                 <Text className="text-xs font-bold" style={{ color: COLORS.green }} numberOfLines={1}>
@@ -198,7 +198,7 @@ function SessionCard({
               <Pressable
                 key={`d-${plan.id}`}
                 onPress={() => onOpenPlan('diet')}
-                className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5 active:opacity-70"
+                className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5 active:scale-[0.98] active:opacity-70"
                 style={{ backgroundColor: alpha(COLORS.amber, 0.14), borderWidth: 1, borderColor: alpha(COLORS.amber, 0.32) }}>
                 <Icon as={SaladIcon} size={13} color={COLORS.amber} />
                 <Text className="text-xs font-bold" style={{ color: COLORS.amber }} numberOfLines={1}>
@@ -478,7 +478,7 @@ export function SessionsPanel({
         <View>
           <Pressable
             onPress={() => setShowPast((v) => !v)}
-            className="mb-3 flex-row items-center justify-between rounded-2xl border border-border bg-card px-4 py-3 active:opacity-80">
+            className="mb-3 flex-row items-center justify-between rounded-2xl border border-border bg-card px-4 py-3 active:scale-[0.98] active:opacity-80">
             <Text className="text-sm font-bold">Recent sessions ({past.length})</Text>
             <Icon as={showPast ? ChevronUpIcon : ChevronDownIcon} size={18} color={COLORS.muted} />
           </Pressable>

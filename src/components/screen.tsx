@@ -3,7 +3,8 @@ import * as React from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { alpha, COLORS, IconBubble } from '@/components/kit';
+import { alpha, COLORS, FadeInView, IconBubble } from '@/components/kit';
+import { MaxContentWidth } from '@/constants/theme';
 import { Text } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
 
@@ -35,7 +36,13 @@ export function Screen({
       <ScrollView
         className={cn('flex-1 bg-background', className)}
         contentContainerClassName={padding}
-        contentContainerStyle={{ paddingTop: insets.top + 8 + topGap, paddingBottom: insets.bottom + 40 }}
+        contentContainerStyle={{
+          paddingTop: insets.top + 8 + topGap,
+          paddingBottom: insets.bottom + 40,
+          width: '100%',
+          maxWidth: MaxContentWidth,
+          alignSelf: 'center',
+        }}
         keyboardShouldPersistTaps="handled"
         refreshControl={
           onRefresh ? (
@@ -44,11 +51,11 @@ export function Screen({
               onRefresh={onRefresh}
               tintColor={COLORS.green}
               colors={[COLORS.green]}
-              progressBackgroundColor="#0B1220"
+              progressBackgroundColor="#111A2B"
             />
           ) : undefined
         }>
-        {children}
+        <FadeInView>{children}</FadeInView>
       </ScrollView>
     );
   }
@@ -56,7 +63,7 @@ export function Screen({
   return (
     <View
       className={cn('flex-1 bg-background', padding, className)}
-      style={{ paddingTop: insets.top + 8 + topGap }}>
+      style={{ paddingTop: insets.top + 8 + topGap, width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center' }}>
       {children}
     </View>
   );
@@ -74,7 +81,7 @@ export function ScreenHeader({
   return (
     <View className="mb-5 gap-1">
       <View className="flex-row items-center justify-between gap-3">
-        <Text className="flex-1 text-[30px] font-black tracking-tight">{title}</Text>
+        <Text className="flex-1 text-[30px] font-black leading-9 tracking-tight">{title}</Text>
         {right}
       </View>
       {subtitle ? <Text variant="muted">{subtitle}</Text> : null}
@@ -105,8 +112,12 @@ export function EmptyView({
   color?: string;
 }) {
   return (
-    <View className="items-center justify-center gap-3 px-6 py-12">
-      <IconBubble icon={icon} color={color} size={64} />
+    <View className="items-center justify-center gap-2 px-6 py-12">
+      <View
+        className="mb-2 items-center justify-center rounded-full"
+        style={{ width: 104, height: 104, backgroundColor: alpha(color, 0.08) }}>
+        <IconBubble icon={icon} color={color} size={64} />
+      </View>
       <Text className="text-lg font-bold tracking-tight">{title}</Text>
       {subtitle ? (
         <Text variant="muted" className="text-center">
@@ -159,8 +170,9 @@ export function Badge({
   const color = colors[tone] ?? COLORS.muted;
   return (
     <View
-      className={cn('self-start rounded-full px-2.5 py-1', className)}
+      className={cn('flex-row items-center gap-1.5 self-start rounded-full px-2.5 py-1', className)}
       style={{ backgroundColor: alpha(color, 0.16), borderWidth: 1, borderColor: alpha(color, 0.32) }}>
+      <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: color }} />
       <Text className="text-xs font-bold capitalize" style={{ color }}>
         {label}
       </Text>

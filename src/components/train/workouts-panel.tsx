@@ -139,7 +139,7 @@ export function WorkoutsPanel({ refreshKey, onDone }: { refreshKey: number; onDo
                   <Pressable
                     onPress={() => setOpenDay(open ? null : day.id)}
                     accessibilityRole="button"
-                    className="flex-row items-center gap-3 p-4 active:opacity-80">
+                    className="flex-row items-center gap-3 p-4 active:scale-[0.98] active:opacity-80">
                     <IconBubble icon={today ? FlameIcon : DumbbellIcon} color={today ? COLORS.green : COLORS.sky} size={40} />
                     <View className="min-w-0 flex-1 gap-1">
                       <View className="flex-row items-center gap-2">

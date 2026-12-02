@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { ChevronRightIcon } from 'lucide-react-native';
 import * as React from 'react';
 import { Pressable, View, type ViewStyle } from 'react-native';
+import Animated, { FadeIn, ReduceMotion } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient as SvgGradient, Path, Stop } from 'react-native-svg';
 
 import { Icon } from '@/components/ui/icon';
@@ -31,6 +32,34 @@ export function alpha(hex: string, a: number): string {
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 }
 
+/** Soft card shadow that renders on native (elevation/shadow*) and web. */
+export const SOFT_SHADOW: ViewStyle = {
+  shadowColor: '#000',
+  shadowOpacity: 0.28,
+  shadowRadius: 14,
+  shadowOffset: { width: 0, height: 6 },
+  elevation: 3,
+};
+
+/** Fades its content in once (skipped when the OS asks for reduced motion). */
+export function FadeInView({
+  children,
+  delay = 0,
+  style,
+}: {
+  children?: React.ReactNode;
+  delay?: number;
+  style?: ViewStyle;
+}) {
+  return (
+    <Animated.View
+      entering={FadeIn.duration(260).delay(delay).reduceMotion(ReduceMotion.System)}
+      style={style}>
+      {children}
+    </Animated.View>
+  );
+}
+
 /** Rounded card, optionally tinted with a feature colour and tappable. */
 export function Panel({
   tint,
@@ -51,13 +80,22 @@ export function Panel({
   const classes = cn('overflow-hidden rounded-3xl border border-border bg-card p-4', className);
   if (onPress) {
     return (
-      <Pressable onPress={onPress} className={cn(classes, 'active:opacity-80')} style={[tinted, style]}>
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        className={classes}
+        style={({ pressed }) => [
+          SOFT_SHADOW,
+          tinted,
+          style,
+          pressed ? { transform: [{ scale: 0.985 }], opacity: 0.9 } : null,
+        ]}>
         {children}
       </Pressable>
     );
   }
   return (
-    <View className={classes} style={[tinted, style]}>
+    <View className={classes} style={[SOFT_SHADOW, tinted, style]}>
       {children}
     </View>
   );
@@ -125,7 +163,7 @@ export function SectionHeader({
         <Pressable
           onPress={onAction}
           hitSlop={10}
-          className="flex-row items-center gap-0.5 active:opacity-70">
+          className="flex-row items-center gap-0.5 active:scale-[0.98] active:opacity-70">
           <Text className="text-xs font-semibold" style={{ color }}>
             {actionLabel}
           </Text>
@@ -312,7 +350,7 @@ export function Segmented<T extends string>({
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
             className={cn(
-              'h-10 flex-1 flex-row items-center justify-center gap-1.5 rounded-xl active:opacity-80',
+              'h-10 flex-1 flex-row items-center justify-center gap-1.5 rounded-xl active:scale-[0.97] active:opacity-80',
               active ? 'bg-primary' : ''
             )}>
             {option.icon ? (
@@ -354,3 +392,15 @@ export function Chip({
     </View>
   );
 }
+
+/** Status vocabulary shared by every screen: same words, same colours. */
+export type StatusKey = 'paid' | 'due' | 'overdue' | 'blocked' | 'pending' | 'synced' | 'active';
+export const STATUS: Record<StatusKey, { label: string; color: string }> = {
+  paid: { label: 'Paid', color: COLORS.green },
+  active: { label: 'Active', color: COLORS.green },
+  synced: { label: 'Synced', color: COLORS.green },
+  due: { label: 'Due', color: COLORS.amber },
+  pending: { label: 'Pending', color: COLORS.amber },
+  overdue: { label: 'Overdue', color: COLORS.rose },
+  blocked: { label: 'Blocked', color: COLORS.rose },
+};

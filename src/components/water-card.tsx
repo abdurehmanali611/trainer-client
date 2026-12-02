@@ -66,7 +66,7 @@ export function WaterCard({
             disabled={busy}
             onPress={() => void add(ml)}
             accessibilityRole="button"
-            className="h-10 flex-1 flex-row items-center justify-center gap-1.5 rounded-xl active:opacity-70"
+            className="h-10 flex-1 flex-row items-center justify-center gap-1.5 rounded-xl active:scale-[0.98] active:opacity-70"
             style={{
               backgroundColor: alpha(COLORS.cyan, 0.14),
               borderWidth: 1,

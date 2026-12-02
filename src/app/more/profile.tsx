@@ -1,9 +1,11 @@
 import { Image } from 'expo-image';
-import { LogOutIcon, TrophyIcon } from 'lucide-react-native';
+import { BuildingIcon, CircleCheckIcon, ClockIcon, LogOutIcon, ScanFaceIcon, TrophyIcon } from 'lucide-react-native';
 import { router } from 'expo-router';
 import * as React from 'react';
 import { ScrollView, View } from 'react-native';
 
+import { Gradient } from '@/components/gradient';
+import { Chip, COLORS } from '@/components/kit';
 import { Badge, ErrorView, LoadingView, toneForMode } from '@/components/screen';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -34,14 +36,65 @@ function Card({
   children?: React.ReactNode;
 }) {
   return (
-    <View className="border-border mt-4 gap-2 rounded-xl border p-4">
-      <Text variant="h4">{title}</Text>
+    <View className="border-border bg-card mt-4 gap-2 rounded-3xl border p-4">
+      <Text className="text-base font-bold tracking-tight">{title}</Text>
       {children}
       {onOpen ? (
         <Button variant="ghost" size="sm" onPress={onOpen}>
           <Text className="text-xs">{openLabel ?? 'View all'}</Text>
         </Button>
       ) : null}
+    </View>
+  );
+}
+
+function GymPass({ gym }: { gym: NonNullable<ClientProfile['gym_access']> }) {
+  const synced = gym.sync_status === 'synced';
+  return (
+    <View className="mt-4" accessibilityLabel="Gym access pass">
+      <Gradient
+        colors={['#0F3D2A', '#0B2A4A']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={{ borderRadius: 24, overflow: 'hidden', padding: 20 }}>
+        <View
+          style={{ position: 'absolute', right: -40, top: -50, width: 160, height: 160, borderRadius: 80, backgroundColor: 'rgba(163,230,53,0.14)' }}
+        />
+        <View
+          style={{ position: 'absolute', left: -30, bottom: -60, width: 140, height: 140, borderRadius: 70, backgroundColor: 'rgba(56,189,248,0.12)' }}
+        />
+        <View className="flex-row items-center justify-between gap-3">
+          <View className="min-w-0 flex-1 flex-row items-center gap-2">
+            <Icon as={BuildingIcon} size={16} color={COLORS.lime} />
+            <Text className="flex-1 text-[11px] font-bold uppercase tracking-widest text-white/70" numberOfLines={1}>
+              Gym access pass
+            </Text>
+          </View>
+          <Chip
+            label={synced ? 'Synced' : 'Pending'}
+            color={synced ? COLORS.green : COLORS.amber}
+            icon={synced ? CircleCheckIcon : ClockIcon}
+          />
+        </View>
+        <Text className="mt-4 text-xl font-black tracking-tight text-white" numberOfLines={2}>
+          {gym.gym_name || '—'}
+        </Text>
+        <Text className="mt-4 text-[11px] font-bold uppercase tracking-widest text-white/60">Door machine ID</Text>
+        <Text
+          className="text-[44px] font-black leading-[52px] text-white"
+          style={{ fontVariant: ['tabular-nums'], letterSpacing: 2 }}
+          selectable>
+          {gym.machine_id !== null ? String(gym.machine_id) : '— — —'}
+        </Text>
+        <View className="mt-3 flex-row items-start gap-2 rounded-xl bg-black/25 p-3">
+          <Icon as={ScanFaceIcon} size={16} color={COLORS.lime} />
+          <Text className="flex-1 text-xs leading-5 text-white/80">
+            {gym.machine_id !== null
+              ? 'Enrol your fingerprint or face on the door device under this number.'
+              : 'Your number appears here once the gym allocates it.'}
+          </Text>
+        </View>
+      </Gradient>
     </View>
   );
 }
@@ -78,29 +131,36 @@ export default function ProfileScreen() {
   if (!profile) return <ErrorView error="Profile unavailable." onRetry={load} />;
 
   return (
-    <ScrollView className="flex-1 bg-background" contentContainerClassName="px-4 pb-12">
+    <ScrollView
+      className="flex-1 bg-background"
+      contentContainerClassName="px-4 pb-12"
+      contentContainerStyle={{ width: '100%', maxWidth: 720, alignSelf: 'center' }}>
       <View className="items-center gap-3 py-6">
         {profile.avatar_url ? (
           <Image source={{ uri: profile.avatar_url }} className="h-24 w-24 rounded-full" contentFit="cover" />
         ) : (
-          <View className="bg-secondary h-24 w-24 items-center justify-center rounded-full">
-            <Text variant="h2">{profile.name.charAt(0).toUpperCase()}</Text>
-          </View>
+          <Gradient
+            colors={['#16A34A', '#84CC16']}
+            style={{ width: 96, height: 96, borderRadius: 48, alignItems: 'center', justifyContent: 'center' }}>
+            <Text className="text-4xl font-black text-white">{profile.name.charAt(0).toUpperCase()}</Text>
+          </Gradient>
         )}
         <Text variant="h3">{profile.name}</Text>
-        <Badge label={profile.mode} tone={toneForMode[profile.mode] ?? 'default'} />
+        <Badge label={profile.mode} tone={toneForMode[profile.mode] ?? 'default'} className="self-center" />
         <Text variant="muted">Trainer: {profile.trainer_name || '—'}</Text>
       </View>
 
-      <View className="border-border gap-2 rounded-xl border p-4">
-        <Text variant="h4">Contact</Text>
+      <View className="border-border bg-card gap-2 rounded-3xl border p-4">
+        <Text className="text-base font-bold tracking-tight">Contact</Text>
         <Row label="Phone" value={profile.phone} />
         <Row label="Email" value={profile.email} />
         <Row label="Emergency contact" value={profile.emergency_contact} />
       </View>
 
-      <View className="border-border mt-4 gap-2 rounded-xl border p-4">
-        <Text variant="h4">Goals & health</Text>
+      {profile.gym_access ? <GymPass gym={profile.gym_access} /> : null}
+
+      <View className="border-border bg-card mt-4 gap-2 rounded-3xl border p-4">
+        <Text className="text-base font-bold tracking-tight">Goals & health</Text>
         {profile.goals.length === 0 ? (
           <Text variant="muted">No goals set yet.</Text>
         ) : (
@@ -115,8 +175,8 @@ export default function ProfileScreen() {
         ) : null}
       </View>
 
-      <View className="border-border mt-4 gap-2 rounded-xl border p-4">
-        <Text variant="h4">Body</Text>
+      <View className="border-border bg-card mt-4 gap-2 rounded-3xl border p-4">
+        <Text className="text-base font-bold tracking-tight">Body</Text>
         <Row label="Current weight" value={profile.current_weight !== null ? `${profile.current_weight} kg` : ''} />
         <Row label="Target weight" value={profile.target_weight !== null ? `${profile.target_weight} kg` : ''} />
         <Row label="Body fat" value={profile.body_fat !== null ? `${profile.body_fat}%` : ''} />

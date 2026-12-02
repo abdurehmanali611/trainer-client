@@ -114,6 +114,15 @@ export interface ClientProfile {
   photos: ProgressPhoto[];
   records: PersonalRecord[];
   achievements: Achievement[];
+  /** Read-only door info synced from the trainer system; null if no gym link. */
+  gym_access?: GymAccess | null;
+}
+
+export interface GymAccess {
+  gym_name: string;
+  /** Number to enrol on the door device; null until the gym allocates it. */
+  machine_id: number | null;
+  sync_status: 'pending' | 'synced';
 }
 
 export interface Streak {

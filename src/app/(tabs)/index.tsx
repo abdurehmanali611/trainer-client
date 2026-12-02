@@ -22,6 +22,7 @@ import { Alert, Pressable, View } from 'react-native';
 import { Gradient, HeroCard, powerGradient } from '@/components/gradient';
 import {
   alpha,
+  Bar,
   Chip,
   COLORS,
   IconBubble,
@@ -275,6 +276,19 @@ export default function HomeScreen() {
               </View>
             ) : null}
           </View>
+          {data.attendance.total > 0 ? (
+            <View className="mt-4 gap-1.5">
+              <View className="flex-row items-center justify-between">
+                <Text className="text-[11px] font-bold uppercase tracking-wider text-white/70">
+                  Last 30 days
+                </Text>
+                <Text className="text-xs font-bold text-white">
+                  {data.attendance.attended}/{data.attendance.total} sessions
+                </Text>
+              </View>
+              <Bar value={data.attendance.attended / data.attendance.total} color="#FFFFFF" height={6} />
+            </View>
+          ) : null}
         </HeroCard>
 
         {/* Billing alerts */}
@@ -370,7 +384,7 @@ export default function HomeScreen() {
                     <Pressable
                       key={`w-${plan.id}`}
                       onPress={() => router.push(href('/train?tab=workout'))}
-                      className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5 active:opacity-70"
+                      className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5 active:scale-[0.98] active:opacity-70"
                       style={{ backgroundColor: alpha(COLORS.green, 0.14), borderWidth: 1, borderColor: alpha(COLORS.green, 0.32) }}>
                       <Icon as={DumbbellIcon} size={13} color={COLORS.green} />
                       <Text className="text-xs font-bold" style={{ color: COLORS.green }} numberOfLines={1}>
@@ -382,7 +396,7 @@ export default function HomeScreen() {
                     <Pressable
                       key={`d-${plan.id}`}
                       onPress={() => router.push(href('/train?tab=diet'))}
-                      className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5 active:opacity-70"
+                      className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5 active:scale-[0.98] active:opacity-70"
                       style={{ backgroundColor: alpha(COLORS.amber, 0.14), borderWidth: 1, borderColor: alpha(COLORS.amber, 0.32) }}>
                       <Icon as={SaladIcon} size={13} color={COLORS.amber} />
                       <Text className="text-xs font-bold" style={{ color: COLORS.amber }} numberOfLines={1}>
@@ -411,7 +425,7 @@ export default function HomeScreen() {
                     key={action.label}
                     onPress={action.run}
                     accessibilityRole="button"
-                    className="h-9 flex-row items-center gap-1.5 rounded-full px-3.5 active:opacity-70"
+                    className="h-9 flex-row items-center gap-1.5 rounded-full px-3.5 active:scale-[0.98] active:opacity-70"
                     style={{ backgroundColor: alpha(action.color, 0.12), borderWidth: 1, borderColor: alpha(action.color, 0.35) }}>
                     <Icon as={action.icon} size={14} color={action.color} />
                     <Text className="text-xs font-bold" style={{ color: action.color }}>
@@ -443,7 +457,7 @@ export default function HomeScreen() {
           onAction={() => router.push(href('/train?tab=workout'))}
         />
         {workout ? (
-          <Pressable onPress={() => openWorkout(workout)} className="mb-4 active:opacity-90">
+          <Pressable onPress={() => openWorkout(workout)} className="mb-4 active:scale-[0.98] active:opacity-90">
             <Gradient colors={['#0F3D2A', '#14532D']} style={{ borderRadius: 28, overflow: 'hidden' }}>
               <View className="gap-3 p-5">
                 <View className="flex-row items-center justify-between gap-3">
@@ -596,7 +610,7 @@ export default function HomeScreen() {
                 <Pressable
                   key={s.id}
                   onPress={() => router.push(href('/train?tab=sessions'))}
-                  className="flex-row items-center gap-3 rounded-2xl px-2 py-2.5 active:opacity-70">
+                  className="flex-row items-center gap-3 rounded-2xl px-2 py-2.5 active:scale-[0.98] active:opacity-70">
                   <IconBubble icon={s.is_online ? VideoIcon : DumbbellIcon} color={s.is_online ? COLORS.violet : COLORS.cyan} size={36} />
                   <View className="flex-1">
                     <Text className="text-sm font-bold">

@@ -301,7 +301,7 @@ export default function ProgressScreen() {
         <Pressable
           onPress={() => router.push(href('/more/measurements'))}
           accessibilityRole="button"
-          className="h-11 flex-row items-center justify-center gap-2 rounded-2xl active:opacity-80"
+          className="h-11 flex-row items-center justify-center gap-2 rounded-2xl active:scale-[0.98] active:opacity-80"
           style={{ backgroundColor: alpha(COLORS.cyan, 0.14), borderWidth: 1, borderColor: alpha(COLORS.cyan, 0.38) }}>
           <Icon as={PlusIcon} size={16} color={COLORS.cyan} />
           <Text className="text-sm font-bold" style={{ color: COLORS.cyan }}>

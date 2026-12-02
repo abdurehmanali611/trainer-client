@@ -1,8 +1,10 @@
 import { useRouter } from 'expo-router';
 import * as React from 'react';
+import { LockKeyholeIcon, PauseCircleIcon, ReceiptIcon } from 'lucide-react-native';
 import { Alert, View } from 'react-native';
 
 import { AuthShell } from '@/components/auth-shell';
+import { COLORS, IconBubble } from '@/components/kit';
 import { Badge } from '@/components/screen';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -59,8 +61,12 @@ export default function LockScreen() {
     }
   }
 
-  const reasonText =
-    blockedReason === 'blocked_unpaid'
+  // Trainer's platform (apex) fee unpaid: clients cannot pay it, so show the
+  // backend's message and no payment form. Unrelated to gym door access.
+  const platformPaused = blockedReason === 'blocked_trainer_platform';
+  const reasonText = platformPaused
+    ? "Your trainer's subscription with the platform is paused. Try again once they restore access."
+    : blockedReason === 'blocked_unpaid'
       ? 'Your subscription payment is pending.'
       : 'You have no active subscription period.';
 
@@ -68,17 +74,38 @@ export default function LockScreen() {
     <AuthShell
       title="Account locked"
       subtitle={reasonText}
-      tagline="Submit your payment to get back to training."
+      tagline={platformPaused ? 'Please contact your trainer.' : 'Submit your payment to get back to training.'}
       footer={
         <Button variant="link" size="sm" onPress={() => signOut().then(() => router.replace('/auth/login'))}>
           <Text className="text-sm font-semibold text-white/90">Back to sign in</Text>
         </Button>
       }>
-      {billing?.invoice ? (
-        <View className="gap-1 rounded-2xl border border-border/60 bg-muted/50 p-4">
+      {platformPaused ? (
+        <View
+          className="flex-row items-center gap-3 rounded-2xl p-4"
+          style={{ backgroundColor: 'rgba(56,189,248,0.1)', borderWidth: 1, borderColor: 'rgba(56,189,248,0.3)' }}>
+          <IconBubble icon={PauseCircleIcon} color={COLORS.sky} size={44} />
+          <View className="flex-1 gap-0.5">
+            <Text className="text-base font-bold">Nothing for you to pay</Text>
+            <Text variant="muted" className="text-sm leading-5">
+              This is not a problem with your own payments. Your trainer just needs to sort it out.
+            </Text>
+          </View>
+        </View>
+      ) : (
+        <View className="flex-row items-center gap-3">
+          <IconBubble icon={blockedReason === 'blocked_unpaid' ? ReceiptIcon : LockKeyholeIcon} color={COLORS.amber} size={44} />
+          <Text className="flex-1 text-sm leading-5 text-muted-foreground">
+            Your progress and plans are safe. They return as soon as this is sorted.
+          </Text>
+        </View>
+      )}
+
+      {!platformPaused && billing?.invoice ? (
+        <View className="gap-2 rounded-2xl border border-border bg-muted/50 p-4">
           <View className="flex-row items-center justify-between">
             <Text variant="muted">Amount due</Text>
-            <Text className="font-semibold">{billing.invoice.amount}</Text>
+            <Text className="text-lg font-black">{billing.invoice.amount}</Text>
           </View>
           <View className="flex-row items-center justify-between">
             <Text variant="muted">Due date</Text>
@@ -91,8 +118,9 @@ export default function LockScreen() {
         </View>
       ) : null}
 
-      {submitted ? (
+      {platformPaused ? null : submitted ? (
         <View className="items-center gap-2 rounded-2xl bg-success/10 p-5">
+          <IconBubble icon={ReceiptIcon} color={COLORS.green} size={48} />
           <Text variant="h4">Payment submitted</Text>
           <Text variant="muted" className="text-center">
             Your trainer will review it. Access will be restored once it is approved.

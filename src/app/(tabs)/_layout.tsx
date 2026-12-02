@@ -16,14 +16,26 @@ import { useUnreadChatCount } from '@/hooks/use-unread-chat';
 
 function TabIcon({ icon, color, focused }: { icon: LucideIcon; color: ColorValue; focused: boolean }) {
   return (
-    <View
-      style={{
-        paddingHorizontal: 16,
-        paddingVertical: 6,
-        borderRadius: 16,
-        backgroundColor: focused ? alpha(COLORS.green, 0.16) : 'transparent',
-      }}>
-      <Icon as={icon} color={String(color)} size={22} />
+    <View style={{ alignItems: 'center' }}>
+      {/* Active indicator: a short brand bar above the icon. */}
+      <View
+        style={{
+          width: 22,
+          height: 3,
+          borderRadius: 2,
+          marginBottom: 4,
+          backgroundColor: focused ? COLORS.green : 'transparent',
+        }}
+      />
+      <View
+        style={{
+          paddingHorizontal: 16,
+          paddingVertical: 5,
+          borderRadius: 16,
+          backgroundColor: focused ? alpha(COLORS.green, 0.16) : 'transparent',
+        }}>
+        <Icon as={icon} color={String(color)} size={22} />
+      </View>
     </View>
   );
 }
@@ -38,16 +50,16 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: COLORS.green,
-        tabBarInactiveTintColor: '#64748B',
+        tabBarInactiveTintColor: '#8493A8',
         tabBarLabelStyle: { fontSize: 11, fontWeight: '700', letterSpacing: 0.2 },
         tabBarStyle: {
           backgroundColor: '#0B1220',
-          borderTopColor: alpha(COLORS.green, 0.16),
+          borderTopColor: alpha(COLORS.green, 0.18),
           borderTopWidth: 1,
           // Explicit height + bottom inset so labels always clear the system
           // navigation buttons (the navigator did not on edge-to-edge phones).
-          height: 60 + bottom,
-          paddingTop: 6,
+          height: 68 + bottom,
+          paddingTop: 2,
           paddingBottom: bottom,
         },
         tabBarItemStyle: { paddingVertical: 2 },

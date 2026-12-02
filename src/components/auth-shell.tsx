@@ -30,7 +30,7 @@ export function AuthShell({
   className,
 }: AuthShellProps) {
   return (
-    <Gradient colors={deepGradient} start={{ x: 0, y: 0 }} end={{ x: 0.6, y: 1 }} style={{ flex: 1 }}>
+    <Gradient colors={deepGradient} start={{ x: 0, y: 0 }} end={{ x: 0.6, y: 1 }} style={{ flex: 1, overflow: 'hidden' }}>
       {/* Soft colour glows behind the card */}
       <View
         style={{
@@ -88,7 +88,7 @@ export function AuthShell({
             <View
               className={cn('rounded-[28px] border p-6', className)}
               style={{
-                backgroundColor: 'rgba(11, 18, 32, 0.92)',
+                backgroundColor: 'rgba(11, 18, 32, 0.94)',
                 borderColor: alpha(COLORS.green, 0.28),
                 shadowColor: COLORS.green,
                 shadowOpacity: 0.25,
@@ -96,9 +96,9 @@ export function AuthShell({
                 shadowOffset: { width: 0, height: 10 },
                 elevation: 12,
               }}>
-              <Text className="text-2xl font-black tracking-tight text-foreground">{title}</Text>
+              <Text className="text-[26px] font-black leading-8 tracking-tight text-foreground">{title}</Text>
               {subtitle ? (
-                <Text className="mt-1.5 text-sm leading-5 text-muted-foreground">{subtitle}</Text>
+                <Text className="mt-2 text-[15px] leading-6 text-muted-foreground">{subtitle}</Text>
               ) : null}
               <View className="mt-5 gap-4">{children}</View>
             </View>

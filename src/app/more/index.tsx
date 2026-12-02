@@ -179,7 +179,7 @@ export default function MoreScreen() {
             key={row.href}
             onPress={() => router.push(href(row.href))}
             accessibilityRole="button"
-            className="flex-row items-center gap-3 rounded-2xl px-2 py-2.5 active:opacity-70">
+            className="flex-row items-center gap-3 rounded-2xl px-2 py-2.5 active:scale-[0.98] active:opacity-70">
             <IconBubble icon={row.icon} color={row.color} size={40} />
             <View className="min-w-0 flex-1">
               <Text className="text-[15px] font-bold">{row.label}</Text>
@@ -203,7 +203,7 @@ export default function MoreScreen() {
             key={tile.href}
             onPress={() => router.push(href(tile.href))}
             accessibilityRole="button"
-            className="w-[31%] items-center gap-2 rounded-3xl p-3.5 active:opacity-70"
+            className="w-[31%] items-center gap-2 rounded-3xl p-3.5 active:scale-[0.98] active:opacity-70"
             style={{ backgroundColor: alpha(tile.color, 0.1), borderWidth: 1, borderColor: alpha(tile.color, 0.3) }}>
             <IconBubble icon={tile.icon} color={tile.color} size={42} />
             <Text className="text-xs font-bold" numberOfLines={1}>
@@ -216,7 +216,7 @@ export default function MoreScreen() {
       <Pressable
         onPress={handleSignOut}
         accessibilityRole="button"
-        className="h-12 flex-row items-center justify-center gap-2 rounded-2xl active:opacity-80"
+        className="h-12 flex-row items-center justify-center gap-2 rounded-2xl active:scale-[0.98] active:opacity-80"
         style={{ backgroundColor: alpha(COLORS.rose, 0.12), borderWidth: 1, borderColor: alpha(COLORS.rose, 0.4) }}>
         <Icon as={LogOutIcon} size={17} color={COLORS.rose} />
         <Text className="text-sm font-bold" style={{ color: COLORS.rose }}>
